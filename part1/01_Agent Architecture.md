@@ -2,24 +2,24 @@
 
 ## 1. Runtime, Framework and Harness
 
-| Layer         | Etymology                                                                                         | Purpose                                                                                             | Example         |
-| ------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------- |
-| **Runtime**   | **Run** (execute) + **Time** (period of execution)                                                | Provides the execution environment, manages state, persistence and orchestration.                   | LangGraph       |
-| **Framework** | **Frame** (supporting structure) + **Work** (activity)                                            | Provides a reusable foundation for building agents with models, tools and middleware.               | LangChain       |
-| **Harness**   | Old French *harnois* (equipment). Later associated with equipment used to direct a horse's power. | Equips and directs an LLM's intelligence through planning, subagents, tools and context management. | Deep Agents SDK |
+| Layer         | Etymology                                                                   | Purpose                                                                                             | Example         | Alternatives                                                     |
+| ------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------- | ---------------------------------------------------------------- |
+| **Runtime**   | **Run** (execute) + **Time** (execution period)                             | Manages execution, state, persistence and workflow orchestration.                                   | LangGraph       | Temporal, Inngest                                                |
+| **Framework** | **Frame** (supporting structure) + **Work** (activity)                      | Provides reusable components for building agents, including models, tools and middleware.           | LangChain       | OpenAI Agents SDK, Google ADK, CrewAI, LlamaIndex, Vercel AI SDK |
+| **Harness**   | Old French *harnois* (equipment). Equipment used to direct a horse's power. | Equips and directs an LLM's intelligence through planning, subagents, tools and context management. | Deep Agents SDK | Claude Agent SDK, Manus                                          |
 
-- **Runtime:** State, persistence, durable execution, human-in-the-loop.
-- **Framework:** Models, tools, agent loop, middleware.
-- **Harness:** Planning, subagents, file system, context management.
+*Alternatives serve similar architectural purposes but do not necessarily provide equivalent capabilities.*
+
+**Runtime** executes. 
+**Framework** structures. 
+**Harness** equips and directs.
 
 ```mermaid
 graph TD
     H["Harness - Deep Agents SDK"] --> F["Framework - LangChain"]
     F --> R["Runtime - LangGraph"]
 ```
-**Runtime** executes. 
-**Framework** structures. 
-**Harness** equips and directs.
+
 
 
 ## 2. Core Components
