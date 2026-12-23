@@ -17,6 +17,10 @@ graph TD
     H["Harness - Deep Agents SDK"] --> F["Framework - LangChain"]
     F --> R["Runtime - LangGraph"]
 ```
+**Runtime** executes. 
+**Framework** structures. 
+**Harness** equips and directs.
+
 
 ## 2. Core Components
 
@@ -79,4 +83,3 @@ graph TD
     S --> O["Response"]
 ```
 
-**Runtime** executes. **Framework** structures. **Harness** equips and directs.
