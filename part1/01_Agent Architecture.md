@@ -2,11 +2,11 @@
 
 ## 1. Runtime, Framework and Harness
 
-| Layer | Etymology | Purpose | Technology |
-| --- | --- | --- | --- |
-| Runtime | Run + Time | Execute and orchestrate | LangGraph |
-| Framework | Frame + Work | Build and integrate | LangChain |
-| Harness | Old French *harnois* (equipment) | Equip and direct | Deep Agents SDK |
+| Layer         | Etymology                                                                                         | Purpose                                                                                             | Example         |
+| ------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------- |
+| **Runtime**   | **Run** (execute) + **Time** (period of execution)                                                | Provides the execution environment, manages state, persistence and orchestration.                   | LangGraph       |
+| **Framework** | **Frame** (supporting structure) + **Work** (activity)                                            | Provides a reusable foundation for building agents with models, tools and middleware.               | LangChain       |
+| **Harness**   | Old French *harnois* (equipment). Later associated with equipment used to direct a horse's power. | Equips and directs an LLM's intelligence through planning, subagents, tools and context management. | Deep Agents SDK |
 
 - **Runtime:** State, persistence, durable execution, human-in-the-loop.
 - **Framework:** Models, tools, agent loop, middleware.
