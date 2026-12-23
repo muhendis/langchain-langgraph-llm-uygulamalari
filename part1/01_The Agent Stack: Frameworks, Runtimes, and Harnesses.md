@@ -1,103 +1,79 @@
-# Frameworks, runtimes, and harnesses
+# **Agent Runtime, Framework and Harness**
 
-> Understand the differences between LangChain, LangGraph, and DeepAgents and when to use each one
+## **1. Agent Runtime — LangGraph**
 
+**Etymology:** Run (execute) + Time. The environment in which a system executes.
 
-LangChain maintains several open source packages to help you build agents. Each serves a different purpose in the agent development stack. Understanding the distinctions between [agent frameworks](#agent-frameworks-like-langchain),[agent runtimes](#agent-runtimes-like-langgraph), and [agent harnesses](#agent-harnesses-like-the-deep-agents-sdk) helps you choose the right tool for your needs.
+The execution and orchestration layer for agents.
 
+- State management and persistence
+- Durable execution and failure recovery
+- Workflow orchestration
+- Human-in-the-loop
+- Streaming
 
-Developing LLM-powered applications involves significant complexity beyond simple prompt-and-response cycles. LangChain and LangGraph address **these specific challenges**:
+**When to use:** Complex, long-running, stateful workflows requiring fine-grained control.
 
-* Orchestration: Managing complex sequences where the output of one LLM call serves as the input for the next (Chains).
-* State & Memory: Implementing persistence so that applications can remember past interactions across different sessions.
-* Tool Integration: Providing a standard way to connect LLMs to external APIs, databases, and local functions.
-* Control Flow: Using LangGraph to create cyclic graphs for agents that need to reason, act, and observe in loops.
-  
-## Agent frameworks (like LangChain)
+**Alternatives:** Temporal, Inngest.
 
-Agent frameworks provide abstractions that make it easier to get started when building with LLMs.
+## **2. Agent Framework — LangChain**
 
-[LangChain](https://docs.langchain.com/oss/python/langchain/overview) is an agent framework that provides abstractions like structured content blocks, the agent loop, and middleware.
+**Etymology:** Frame (structure) + Work. A supporting structure upon which something is built.
 
-LangChain's abstractions are designed to be easy to get started with while still providing the flexibility needed for advanced use cases.
+The development layer that simplifies building agents.
 
-While LangChain is built on top of [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview), you don't need to know LangGraph to use LangChain.
+- Model and tool integrations
+- Agent loop
+- Middleware
+- Standard abstractions
 
-Other examples of agent frameworks include [Vercel’s AI SDK](https://ai-sdk.dev/docs/introduction), [CrewAI](https://www.crewai.com/), [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/), [Google ADK](https://google.github.io/adk-docs/), [LlamaIndex](https://www.llamaindex.ai/), and many more.
+**When to use:** Rapid agent development and standardisation across engineering teams.
 
-### When to use LangChain
+**Alternatives:** OpenAI Agents SDK, Google ADK, CrewAI, LlamaIndex.
 
-Use LangChain when:
+## **3. Agent Harness — Deep Agents SDK**
 
-* You want to quickly build agents and autonomous applications.
-* You need standard abstractions for models, tools, and agent loops.
-* You want an easy-to-use framework that still provides flexibility.
-* You're building straightforward agent applications without complex orchestration needs.
+**Etymology:** Old French *harnois*, meaning equipment or harness. Originally used to equip and direct the power of a horse.
 
-## Agent runtimes (like LangGraph)
+The capability layer that equips agents to perform complex tasks autonomously.
 
-Agent runtimes provide the tooling for running agents in production.
-Supported tools may include:
+- Planning and task management
+- Subagent delegation
+- File system operations
+- Context and token management
+- Predefined tools and prompts
 
-* **Durable execution**: Agents persist through failures and can run for extended periods, resuming from where they left off.
-* **Streaming**: Support for streaming workflows and responses.
-* **Human-in-the-loop**: Incorporate human oversight by inspecting and modifying agent state.
-* **Persistence**: Thread-level and cross-thread persistence for state management.
-* **Low-level control**: Direct control over agent orchestration without high-level abstractions.
+**When to use:** Autonomous agents handling complex, multi-step, non-deterministic tasks.
 
-[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) is a low-level orchestration framework and runtime for building, managing, and deploying long-running, stateful agents.
+**Alternatives:** Claude Agent SDK.
 
-Agent frameworks are generally higher level and run on agent runtimes.
-For example, LangChain 1.0 is built on top of LangGraph.
+## **Comparison**
 
-Other examples of agent runtimes include [Temporal](https://temporal.io/), [Inngest](https://www.inngest.com/), and other durable execution engines.
+|                   | Runtime       | Framework   | Harness          |
+| ----------------- | ------------- | ----------- | ---------------- |
+| Primary purpose   | Execute       | Build       | Equip and direct |
+| Abstraction level | Low           | Medium      | High             |
+| Main focus        | Orchestration | Development | Autonomy         |
+| Example           | LangGraph     | LangChain   | Deep Agents      |
 
-### When to use LangGraph
+## **Architecture**
 
-Use LangGraph when:
+**Agent Harness — Deep Agents**
 
-* You need fine-grained, low-level control over agent orchestration.
-* You need durable execution for long-running, stateful agents.
-* You're building complex workflows that combine deterministic and agentic steps.
-* You need production-ready infrastructure for agent deployment.
+Planning · Subagents · Context · Tools
 
-## Agent harnesses (like the Deep Agents SDK)
+**Agent Framework — LangChain**
 
-Agent harnesses are opinionated agent frameworks with that come batteries included with built-in tools and capabilities that make building sophisticated, long-running agents easier.
-Supported tools may include:
+Models · Integrations · Agent Loop
 
-* **Planning capabilities**: Track multiple tasks with a to-do list.
-* **Task delegation**: Delegate work and keep context clean with subagents.
-* **File system**: Read and write access to files on different pluggable storage backends.
-* **Token management**: Conversation history summarization and large tool result eviction.
+**Agent Runtime — LangGraph**
 
-The [Deep Agents SDK](https://docs.langchain.com/oss/python/deepagents/overview) builds on top of LangGraph and adds planning capabilities, file systems for context management, the ability to spawn subagents, and more.
-DeepAgents is designed for complex, multi-step tasks that require planning and decomposition.
+Execution · State · Persistence · Orchestration
 
-Other examples of agent harnesses include [Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview), [Manus](https://manus.im/), and other coding CLIs.
+*The diagram represents the LangChain ecosystem.*
 
-### When to use the Deep Agents SDK
+## **Key Takeaway**
 
-Use the [Deep Agents SDK](https://docs.langchain.com/oss/python/deepagents/overview) when:
-
-* You are building agents that run over long time periods.
-* You are building agents that need to handle complex, multi-step tasks.
-* You want to use predefined tools, such as filesystem operations, bash execution, and automated context engineering.
-* You want to use predefined prompts and subagents.
-
-## Feature comparison
-
-While you can accomplish similar tasks with LangChain, LangGraph, and Deep Agents, the level at which you integrate them differ:
-
-| Feature           | LangChain                                                               | LangGraph                                                                   | Deep Agents                                                                  |
-| ----------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Short-term memory | [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)            | [Short-term memory](https://docs.langchain.com/oss/python/langgraph/add-memory#add-short-term-memory) | [`StateBackend`](https://docs.langchain.com/oss/python/deepagents/backends#statebackend-ephemeral)     |
-| Long-term memory  | [Long-term memory](https://docs.langchain.com/oss/python/langchain/long-term-memory)              | [Long-term memory](https://docs.langchain.com/oss/python/langgraph/add-memory#add-long-term-memory)   | [Long-term memory](https://docs.langchain.com/oss/python/deepagents/long-term-memory)                  |
-| Skills            | [Multi-agent skills](https://docs.langchain.com/oss/python/langchain/multi-agent/skills)          | -                                                                           | [Skills](https://docs.langchain.com/oss/python/deepagents/skills)                                      |
-| Subagents         | [Multi-agent subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents)    | [Subgraphs](https://docs.langchain.com/oss/python/langgraph/use-subgraphs)                            | [Subagents](https://docs.langchain.com/oss/python/deepagents/subagents)                                |
-| Human-in-the-loop | [Human-in-the-loop middleware](https://docs.langchain.com/oss/python/langchain/human-in-the-loop) | [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)                              | [`interrupt_on` parameter](https://docs.langchain.com/oss/python/deepagents/harness#human-in-the-loop) |
-| Streaming         | [Agent Streaming](https://docs.langchain.com/oss/python/langchain/streaming/overview)             | [Streaming](https://docs.langchain.com/oss/python/langgraph/streaming)                                | [Streaming](https://docs.langchain.com/oss/python/deepagents/harness#streaming)                        |
-
-***
-
-
+- **Runtime** executes the agent.
+- **Framework** provides the structure to build the agent.
+- **Harness** equips and directs the agent to accomplish complex tasks autonomously.
