@@ -46,40 +46,59 @@ graph TD
 
 ## 3. Common Patterns
 
-### RAG — Extend knowledge
+### 3.1 RAG — Extend Knowledge
+
+**Telco Example:** A customer asks about roaming charges.
+The system retrieves relevant tariff documents and generates an answer.
 
 ```mermaid
 graph LR
-    D["Documents"] --> E["Split and Embed"]
-    E --> V[("Vector Store")]
-    Q["Question"] --> R["Retriever"]
-    R --> V
-    V --> C["Relevant Context"]
-    C --> M["Model"]
+    Q[Question] --> R[Retriever]
+    R --> K[Knowledge Base]
+    K --> M[LLM]
     Q --> M
-    M --> O["Answer"]
+    M --> A[Answer]
 ```
 
-### Tool-Calling Agent — Extend capabilities
+### 3.2 Tool-Calling Agent — Extend Capabilities
+
+**Telco Example:** A customer asks why their bill increased.
+The agent checks billing, CRM and usage APIs to explain the charges.
 
 ```mermaid
 graph TD
-    U["Request"] --> A["Agent"]
-    A --> D{"Tool Required?"}
-    D -->|Yes| T["Execute Tool"]
-    T -->|Result| A
-    D -->|No| O["Response"]
+    U[Customer Request] --> A[Agent]
+    A --> B[Billing API]
+    B --> A
+    A --> C[CRM API]
+    C --> A
+    A --> D[Usage API]
+    D --> A
+    A --> R[Response]
 ```
 
-### Multi-Agent — Delegate responsibilities
+### 3.3 Multi-Agent — Delegate Responsibilities
+
+**Telco Example:** A network outage occurs.
+A supervisor delegates network, log and customer impact analysis
+to specialist agents.
 
 ```mermaid
 graph TD
-    U["Task"] --> S["Supervisor"]
-    S --> A["Specialist Agent A"]
-    S --> B["Specialist Agent B"]
-    A -->|Result| S
-    B -->|Result| S
-    S --> O["Response"]
+    I[Network Incident] --> S[Supervisor Agent]
+    S --> N[Network Agent]
+    S --> L[Log Analysis Agent]
+    S --> C[Customer Impact Agent]
+    N -->|Results| S
+    L -->|Results| S
+    C -->|Results| S
+    S --> R[Recommended Action]
 ```
 
+### Pattern Comparison
+
+| Pattern | Telco Example | Purpose |
+| --- | --- | --- |
+| RAG | Roaming information | Retrieve knowledge |
+| Tool-Calling | Billing enquiries | Access live systems |
+| Multi-Agent | Network incident management | Coordinate specialised tasks |
